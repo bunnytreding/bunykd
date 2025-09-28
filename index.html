@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BUNNY VIP WEB</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  body{
+    margin:0;
+    font-family: Inter, sans-serif;
+    display:flex; align-items:center; justify-content:center;
+    height:100vh;
+    overflow:hidden;
+    background:#152534;
+    color:#fff;
+  }
+  /* Common frame */
+  .frame{
+    width:380px;
+    background:#262b33;
+    border-radius:20px;
+    padding:24px;
+    border:2px solid #ffd400;
+    box-shadow:0 0 20px rgba(0,0,0,0.6);
+    z-index:1;
+  }
+  .hidden{display:none}
+
+  /* Brand */
+  .brand{
+    font-family: Orbitron, sans-serif;
+    font-size:28px;
+    font-weight:800;
+    text-align:center;
+  }
+  .brand span{display:inline-block;margin:0 2px;}
+  .brand .killer{
+    background:linear-gradient(90deg,#ff0080,#7928ca);
+    -webkit-background-clip:text;
+    color:transparent;
+  }
+
+  .headline{text-align:center;margin:12px 0;font-weight:700}
+
+  .textbox{
+    width:100%;padding:12px;border-radius:10px;
+    background:#2e343e;border:none;color:#fff;
+  }
+  .btn{
+    width:100%;padding:14px;margin:16px 0;
+    border:none;border-radius:10px;
+    background:#3ea6ff;color:#000;font-weight:700;
+    cursor:pointer;
+  }
+  .logout{
+    width:100%;padding:14px;
+    border:none;border-radius:10px;
+    background:#ef4444;color:#fff;font-weight:700;
+    cursor:pointer;
+  }
+  .result{text-align:center;margin:12px 0;}
+  .number{font-size:28px;font-weight:900;}
+  .big{color:#00ff6a;text-shadow:0 0 10px #00ff6a;}
+  .small{color:#ff4b4b;text-shadow:0 0 10px #ff4b4b;}
+
+  /* Particle bg */
+  #bgCanvas{
+    position:fixed; inset:0; z-index:-1;
+  }
+
+  /* FAB Button */
+  .fab{
+    position:fixed;
+    bottom:25px; right:25px;
+    width:70px; height:70px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#00c6ff,#0072ff);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-size:34px;
+    cursor:pointer;
+    box-shadow:0 4px 15px rgba(0,0,0,0.4);
+    transition:transform 0.2s, box-shadow 0.2s;
+    z-index:10;
+  }
+  .fab:hover{
+    transform:scale(1.12);
+    box-shadow:0 6px 20px rgba(0,0,0,0.6);
+  }
+</style>
+</head>
+<body>
+
+<!-- Background Animation -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- LOGIN PAGE -->
+<div class="frame" id="loginPage">
+  <div class="brand">
+    <span class="killer">BUNNY</span></span> 
+    <span>X</span> 
+    <span class="killer">WEB </span>
+  </div>
+  <div class="headline">LOGIN</div>
+  <input type="password" id="passwordInput" placeholder="Enter Password" class="textbox" />
+  <button class="btn" id="loginBtn">Login</button>
+</div>
+
+<!-- HOME PAGE -->
+<div class="frame hidden" id="homePage">
+  <div class="brand">
+    <span class="killer">BUNNY</span> 
+    <span>X</span> 
+    <span class="killer">WEB </span>
+  </div>
+  <div class="headline">WINGO SERVER HACKED</div>
+
+  <input id="periodInput" class="textbox" value="20250XXXXXX0"/>
+  <button class="btn" id="getBtn">Get Number</button>
+
+  <div class="result">
+    <div><b>PERIOD:</b> <span id="periodOut">20250XXXXXX0</span></div>
+  </div>
+
+  <div class="result">
+    <div><b>NUMBER:</b> <span class="number" id="numOut">-</span></div>
+    <div><b>RESULT:</b> <span id="resOut">-</span></div>
+  </div>
+
+  <button class="logout" id="logoutBtn">Logout</button>
+</div>
+
+<!-- Floating Action Button -->
+<div class="fab" id="fabBtn">✈️</div>
+
+<script>
+  // ==== LOGIN LOGIC ====
+  const loginPage = document.getElementById("loginPage");
+  const homePage = document.getElementById("homePage");
+  const loginBtn = document.getElementById("loginBtn");
+  const passwordInput = document.getElementById("passwordInput");
+
+  loginBtn.addEventListener("click", () => {
+    const pass = passwordInput.value.trim();
+    if(pass === "@BUNNYOWNERR"){
+      loginPage.classList.add("hidden");
+      homePage.classList.remove("hidden");
+    }else{
+      alert("❌ Wrong Password!");
+    }
+  });
+
+  // ==== LOGOUT ====
+  document.getElementById("logoutBtn").addEventListener("click", ()=>{
+    homePage.classList.add("hidden");
+    loginPage.classList.remove("hidden");
+    passwordInput.value="";
+  });
+
+  // ==== HOME PAGE (Number Logic) ====
+  const input = document.getElementById('periodInput');
+  const outPeriod = document.getElementById('periodOut');
+  const outNum = document.getElementById('numOut');
+  const outRes = document.getElementById('resOut');
+
+  document.getElementById('getBtn').addEventListener('click', () => {
+    outPeriod.textContent = input.value.trim() || '—';
+    const n = Math.floor(Math.random() * 10);
+    outNum.textContent = n;
+    if(n >= 5){
+      outRes.textContent = "BIG";
+      outRes.className = "big";
+    }else{
+      outRes.textContent = "SMALL";
+      outRes.className = "small";
+    }
+  });
+
+  // ==== PARTICLE BACKGROUND ====
+  const canvas = document.getElementById("bgCanvas");
+  const ctx = canvas.getContext("2d");
+  let w, h;
+  function resize(){
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  const particles = [];
+  const num = 60;
+  for(let i=0;i<num;i++){
+    particles.push({
+      x: Math.random()*w,
+      y: Math.random()*h,
+      r: Math.random()*3+2,
+      dx: (Math.random()-0.5)*1.2,
+      dy: (Math.random()-0.5)*1.2,
+      hue: Math.random()*360
+    });
+  }
+
+  function animate(){
+    ctx.clearRect(0,0,w,h);
+    particles.forEach(p=>{
+      p.x+=p.dx; p.y+=p.dy;
+      if(p.x<0||p.x>w) p.dx*=-1;
+      if(p.y<0||p.y>h) p.dy*=-1;
+      p.hue+=0.8;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`hsl(${p.hue},100%,50%)`;
+      ctx.fill();
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  // ==== FAB LINK ====
+  document.getElementById("fabBtn").addEventListener("click", ()=>{
+    window.open("https://t.me/BUNNYTREDING","_blank");
+  });
+</script>
+</body>
+</html>
